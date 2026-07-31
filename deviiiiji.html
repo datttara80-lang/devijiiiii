@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You, Devi Ji 💗</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600;700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --neon-pink: #ff10f0;
+  --neon-red: #ff2975;
+  --neon-purple: #b537f2;
+  --neon-blue: #00d9ff;
+  --deep-bg: #0a0014;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: radial-gradient(ellipse at center, #1a0033 0%, #0a0014 70%, #000 100%);
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+}
+
+/* ============ STATIC NEON GRID (no animation - performance boost) ============ */
+.grid-bg {
+  position: fixed;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(255, 16, 240, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 16, 240, 0.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+  z-index: 0;
+  opacity: 0.5;
+  will-change: auto;
+}
+
+/* ============ LIGHTWEIGHT FLOATING HEARTS ============ */
+.hearts-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.neon-heart {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  bottom: -30px;
+  background: var(--neon-pink);
+  transform: rotate(45deg);
+  box-shadow: 0 0 15px var(--neon-pink);
+  animation: floatHeart linear forwards;
+  will-change: transform, opacity;
+}
+
+.neon-heart::before,
+.neon-heart::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: inherit;
+  border-radius: 50%;
+  box-shadow: inherit;
+}
+.neon-heart::before { top: -10px; left: 0; }
+.neon-heart::after { left: -10px; top: 0; }
+
+@keyframes floatHeart {
+  0% { transform: translateY(0) rotate(45deg); opacity: 0; }
+  10% { opacity: 0.8; }
+  100% { transform: translateY(-110vh) rotate(45deg); opacity: 0; }
+}
+
+/* ============ FOLDING HEART (Optimized 3D) ============ */
+.folding-heart-container {
+  perspective: 800px;
+  width: 100px;
+  height: 100px;
+  margin: 15px auto;
+}
+
+.folding-heart {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: heartFold 4s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes heartFold {
+  0%, 100% { transform: rotateY(0deg); }
+  50% { transform: rotateY(360deg); }
+}
+
+.folding-heart::before,
+.folding-heart::after {
+  content: '';
+  position: absolute;
+  width: 50px;
+  height: 75px;
+  background: linear-gradient(135deg, var(--neon-pink), var(--neon-red));
+  border-radius: 50px 50px 0 0;
+  box-shadow: 0 0 25px var(--neon-pink);
+}
+.folding-heart::before {
+  left: 25px;
+  transform: rotate(-45deg);
+  transform-origin: 0 100%;
+}
+.folding-heart::after {
+  left: 0;
+  transform: rotate(45deg);
+  transform-origin: 100% 100%;
+}
+
+/* ============ MAIN STAGE ============ */
+.stage {
+  position: relative;
+  width: 95%;
+  max-width: 460px;
+  height: 92vh;
+  margin: 4vh auto;
+  z-index: 5;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(26, 0, 51, 0.9), rgba(10, 0, 20, 0.95));
+  border: 2px solid rgba(255, 16, 240, 0.4);
+  border-radius: 25px;
+  padding: 28px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  overflow-y: auto;
+  box-shadow: 
+    0 0 25px rgba(255, 16, 240, 0.35),
+    inset 0 0 30px rgba(255, 16, 240, 0.05);
+  visibility: hidden;
+  will-change: opacity, transform;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 10;
+  visibility: visible;
+}
+
+/* ============ TYPOGRAPHY ============ */
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.3rem;
+  color: #fff;
+  font-style: italic;
+  text-shadow: 0 0 15px var(--neon-pink), 0 0 30px var(--neon-red);
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+h2 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: var(--neon-blue);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  margin-bottom: 18px;
+  text-shadow: 0 0 12px var(--neon-blue);
+}
+
+p {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.97rem;
+  line-height: 1.7;
+  font-weight: 300;
+  margin: 6px 0;
+  max-width: 95%;
+}
+
+.name-neon {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.8rem;
+  color: var(--neon-pink);
+  text-shadow: 
+    0 0 10px var(--neon-pink),
+    0 0 20px var(--neon-pink),
+    0 0 30px var(--neon-red);
+  margin: 12px 0;
+  line-height: 1;
+}
+
+.devi-ji {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.5rem;
+  color: #ffd700;
+  text-shadow: 0 0 10px #ffd700, 0 0 20px #ffaa00;
+  margin-top: 5px;
+  font-style: italic;
+  letter-spacing: 2px;
+}
+
+.highlight {
+  color: var(--neon-pink);
+  font-weight: 600;
+  text-shadow: 0 0 8px rgba(255, 16, 240, 0.7);
+}
+
+/* ============ NEON PHOTO FRAME (Simplified) ============ */
+.neon-frame {
+  position: relative;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  padding: 4px;
+  margin: 15px 0;
+  background: linear-gradient(45deg, var(--neon-pink), var(--neon-purple), var(--neon-blue), var(--neon-pink));
+  background-size: 300% 300%;
+  animation: gradientBg 4s ease infinite;
+  box-shadow: 
+    0 0 25px rgba(255, 16, 240, 0.6),
+    0 0 50px rgba(181, 55, 242, 0.4);
+  will-change: background-position;
+}
+
+@keyframes gradientBg {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.neon-frame img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #0a0014;
+  display: block;
+}
+
+.portrait-svg {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff88b0, #ff10f0, #b537f2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #0a0014;
+  color: white;
+  font-size: 4rem;
+  font-family: 'Dancing Script', cursive;
+}
+
+/* ============ DATE BADGE ============ */
+.date-badge {
+  display: inline-block;
+  padding: 12px 30px;
+  background: linear-gradient(45deg, var(--neon-pink), var(--neon-purple));
+  border-radius: 50px;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 1.05rem;
+  margin: 12px 0;
+  box-shadow: 0 0 25px rgba(255, 16, 240, 0.6);
+}
+
+/* ============ MEMORY CARDS ============ */
+.memory-item {
+  background: rgba(255, 16, 240, 0.08);
+  border: 1px solid rgba(255, 16, 240, 0.35);
+  padding: 12px 16px;
+  margin: 7px 0;
+  border-radius: 12px;
+  text-align: left;
+  width: 100%;
+  max-width: 380px;
+  color: rgba(255,255,255,0.9);
+  font-size: 0.92rem;
+}
+.memory-item strong {
+  color: var(--neon-pink);
+  text-shadow: 0 0 8px rgba(255, 16, 240, 0.6);
+  display: block;
+  margin-bottom: 4px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+}
+
+/* ============ QUOTE BOX ============ */
+.quote-neon {
+  background: rgba(0, 217, 255, 0.06);
+  border-left: 3px solid var(--neon-blue);
+  border-right: 3px solid var(--neon-blue);
+  padding: 18px;
+  border-radius: 12px;
+  margin: 12px 0;
+  font-style: italic;
+  color: #fff;
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  box-shadow: 0 0 15px rgba(0, 217, 255, 0.2);
+}
+
+/* ============ NAVIGATION ============ */
+.nav-controls {
+  position: fixed;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(10, 0, 20, 0.85);
+  padding: 8px 18px;
+  border-radius: 40px;
+  border: 1px solid rgba(255, 16, 240, 0.4);
+  box-shadow: 0 0 20px rgba(255, 16, 240, 0.3);
+  z-index: 100;
+}
+
+.dots { display: flex; gap: 7px; }
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 16, 240, 0.3);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.dot.active {
+  background: var(--neon-pink);
+  box-shadow: 0 0 8px var(--neon-pink);
+  transform: scale(1.4);
+}
+
+.nav-btn {
+  background: transparent;
+  border: 1px solid var(--neon-pink);
+  color: var(--neon-pink);
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+.nav-btn:hover {
+  background: var(--neon-pink);
+  color: #fff;
+  box-shadow: 0 0 15px var(--neon-pink);
+}
+
+.divider {
+  width: 60%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--neon-pink), transparent);
+  margin: 12px auto;
+  box-shadow: 0 0 8px var(--neon-pink);
+}
+
+.tagline {
+  font-size: 0.72rem;
+  letter-spacing: 5px;
+  color: var(--neon-blue);
+  text-transform: uppercase;
+  text-shadow: 0 0 8px var(--neon-blue);
+  margin-bottom: 8px;
+}
+
+.big-beat-heart {
+  width: 70px; height: 70px;
+  position: relative;
+  margin: 12px auto;
+  animation: beat 1.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.big-beat-heart::before,
+.big-beat-heart::after {
+  content: '';
+  position: absolute;
+  width: 35px;
+  height: 55px;
+  background: linear-gradient(135deg, var(--neon-pink), var(--neon-red));
+  border-radius: 40px 40px 0 0;
+  box-shadow: 0 0 25px var(--neon-pink);
+}
+.big-beat-heart::before {
+  left: 17.5px;
+  transform: rotate(-45deg);
+  transform-origin: 0 100%;
+}
+.big-beat-heart::after {
+  left: 0;
+  transform: rotate(45deg);
+  transform-origin: 100% 100%;
+}
+
+@keyframes beat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.signature {
+  font-family: 'Dancing Script', cursive;
+  color: var(--neon-blue);
+  font-size: 1.4rem;
+  margin-top: 12px;
+  text-shadow: 0 0 10px var(--neon-blue);
+}
+
+.respect-note {
+  background: rgba(255, 215, 0, 0.08);
+  border: 1px solid rgba(255, 215, 0, 0.4);
+  padding: 10px 15px;
+  border-radius: 10px;
+  margin: 10px 0;
+  color: #ffd700;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+}
+
+/* Scrollbar */
+.slide::-webkit-scrollbar { width: 3px; }
+.slide::-webkit-scrollbar-thumb { background: var(--neon-pink); border-radius: 10px; }
+.slide::-webkit-scrollbar-track { background: transparent; }
+
+/* Progress Bar */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(to right, var(--neon-pink), var(--neon-blue));
+  width: 0%;
+  z-index: 200;
+  box-shadow: 0 0 10px var(--neon-pink);
+  transition: width 0.5s;
+}
+
+@media (max-width: 500px) {
+  h1 { font-size: 1.9rem; }
+  .name-neon { font-size: 2.3rem; }
+  .neon-frame { width: 160px; height: 160px; }
+  p { font-size: 0.9rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Static Grid -->
+<div class="grid-bg"></div>
+
+<!-- Progress Bar -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Floating Hearts Layer -->
+<div class="hearts-layer" id="heartsLayer"></div>
+
+<!-- Main Stage -->
+<div class="stage">
+
+  <!-- SLIDE 1: OPENING -->
+  <div class="slide active">
+    <div class="tagline">✦ A Special Message ✦</div>
+    <div class="folding-heart-container">
+      <div class="folding-heart"></div>
+    </div>
+    <h1>Happy<br>Girlfriend Day</h1>
+    <div class="divider"></div>
+    <div class="name-neon">Vanshika</div>
+    <div class="devi-ji">~ Devi Ji ~</div>
+    <p style="opacity: 0.8; font-style: italic; margin-top: 10px;">The girl who owns my heart</p>
+  </div>
+
+  <!-- SLIDE 2: PHOTO -->
+  <div class="slide">
+    <div class="tagline">✦ My Universe ✦</div>
+    <div class="neon-frame">
+      <img src="vanshika.jpg" alt="My Love" 
+           onerror="this.outerHTML='<div class=&quot;portrait-svg&quot;>V</div>'">
+    </div>
+    <div class="name-neon" style="font-size: 2.3rem;">Vanshika</div>
+    <div class="devi-ji">~ Meri Devi Ji ~</div>
+    <p style="margin-top: 10px;"><span class="highlight">You</span> are art, and I'm forever amazed.</p>
+  </div>
+
+  <!-- SLIDE 3: OUR BEGINNING -->
+  <div class="slide">
+    <h2>Where It Began</h2>
+    <div class="date-badge">FEBRUARY 2026</div>
+    <p style="font-size: 1.05rem; margin-top: 12px;">The month our forever started.</p>
+    <div class="divider"></div>
+    <p>Since that day, <span class="highlight">Devi Ji</span>, we are together —</p>
+    <p>and we've turned every second into something <span class="highlight">memorable</span>.</p>
+    <div class="quote-neon">
+      "Some love stories begin without warning — ours began with destiny."
+    </div>
+  </div>
+
+  <!-- SLIDE 4: OUR MEMORIES -->
+  <div class="slide">
+    <h2>Moments We Live In</h2>
+    <div class="memory-item">
+      <strong>~ Late Night Chats ~</strong>
+      Those endless nights, Devi Ji, where words never ended and sleep didn't matter. Just us, in our own world.
+    </div>
+    <div class="memory-item">
+      <strong>~ School Gallery ~</strong>
+      Our secret corner. Stolen glances, quiet laughter, and moments that felt like scenes from a movie.
+    </div>
+    <div class="memory-item">
+      <strong>~ Line Chats ~</strong>
+      Hours flowing like minutes. Every ping from you felt like a heartbeat of its own.
+    </div>
+  </div>
+
+  <!-- SLIDE 5: FIGHTS & BOND -->
+  <div class="slide">
+    <h2>Our Unbreakable Bond</h2>
+    <div class="big-beat-heart"></div>
+    <p>Yes Devi Ji, we fight over the <span class="highlight">smallest things</span>...</p>
+    <p style="margin-top: 8px;">But look at us —</p>
+    <div class="quote-neon" style="margin: 15px 0;">
+      Our bond is unbreakable.<br>
+      No storm is bigger than what we've built.
+    </div>
+    <p style="font-family: 'Dancing Script', cursive; font-size: 1.7rem; color: var(--neon-pink); text-shadow: 0 0 15px var(--neon-pink);">
+      Us > Everything
+    </p>
+  </div>
+
+  <!-- SLIDE 6: PROMISE -->
+  <div class="slide">
+    <h2>My Promise</h2>
+    <div class="folding-heart-container" style="width: 80px; height: 80px;">
+      <div class="folding-heart"></div>
+    </div>
+    <p>I promise you, <span class="highlight">Devi Ji</span> —</p>
+    <p>to <span class="highlight">protect our bond</span> always,</p>
+    <p>to do <span class="highlight">everything together</span> in the future too.</p>
+    <div class="divider"></div>
+    <div class="name-neon" style="font-size: 1.9rem;">You + Me</div>
+    <p style="letter-spacing: 3px; color: var(--neon-blue); font-size: 0.85rem;">FOREVER LOADING...</p>
+  </div>
+
+  <!-- SLIDE 7: THANK YOU -->
+  <div class="slide">
+    <h2>Thank You, Devi Ji</h2>
+    <p>For <span class="highlight">understanding me</span> —</p>
+    <p>even when I don't understand myself.</p>
+    <div class="divider"></div>
+    <p>For every <span class="highlight">effort you make</span></p>
+    <p>just to see me smile.</p>
+    <div class="respect-note">
+      You are respected, adored, and loved beyond words. 🌸
+    </div>
+    <div class="quote-neon">
+      You are my peace in chaos,<br>
+      my smile on bad days,<br>
+      my forever favorite person.
+    </div>
+  </div>
+
+  <!-- SLIDE 8: MEMORIES -->
+  <div class="slide">
+    <h2>Attached In My Memories</h2>
+    <div class="neon-frame" style="width: 160px; height: 160px;">
+      <img src="vanshika.jpg" alt="Us"
+           onerror="this.outerHTML='<div class=&quot;portrait-svg&quot;>V</div>'">
+    </div>
+    <p>Every laugh, every fight, every silence,</p>
+    <p>every "goodnight" from you, Devi Ji —</p>
+    <p style="margin-top: 8px;"><span class="highlight">all of it lives inside me.</span></p>
+    <p style="font-family: 'Dancing Script', cursive; font-size: 1.5rem; color: var(--neon-blue); margin-top: 12px; text-shadow: 0 0 10px var(--neon-blue);">
+      You are my favorite memory.
+    </p>
+  </div>
+
+  <!-- SLIDE 9: FINAL -->
+  <div class="slide">
+    <div class="tagline">✦ Forever & Always ✦</div>
+    <div class="big-beat-heart"></div>
+    <h1 style="font-size: 2rem;">Happy<br>Girlfriend Day</h1>
+    <div class="name-neon">Vanshika</div>
+    <div class="devi-ji">~ Meri Pyaari Devi Ji ~</div>
+    <div class="divider"></div>
+    <p style="font-size: 1rem;">You are my <span class="highlight">today</span>,</p>
+    <p style="font-size: 1rem;">my <span class="highlight">tomorrow</span>,</p>
+    <p style="font-size: 1rem;">and my <span class="highlight">forever</span>.</p>
+    <div class="signature">— Forever Yours 💗</div>
+  </div>
+
+</div>
+
+<!-- Navigation -->
+<div class="nav-controls">
+  <button class="nav-btn" onclick="changeSlide(-1)">‹</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav-btn" onclick="changeSlide(1)">›</button>
+</div>
+
+<script>
+(function() {
+  'use strict';
+  
+  const slides = document.querySelectorAll('.slide');
+  const dotsContainer = document.getElementById('dots');
+  const progressBar = document.getElementById('progressBar');
+  const heartsLayer = document.getElementById('heartsLayer');
+  let current = 0;
+  let autoTimer;
+
+  // Create dots
+  slides.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => goToSlide(i);
+    dotsContainer.appendChild(dot);
+  });
+  const dots = document.querySelectorAll('.dot');
+
+  function updateProgress() {
+    progressBar.style.width = ((current + 1) / slides.length * 100) + '%';
+  }
+
+  function goToSlide(index) {
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = (index + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+    updateProgress();
+    resetAutoPlay();
+  }
+
+  window.changeSlide = function(dir) {
+    goToSlide(current + dir);
+  };
+
+  function autoPlay() {
+    autoTimer = setInterval(() => window.changeSlide(1), 6500);
+  }
+
+  function resetAutoPlay() {
+    clearInterval(autoTimer);
+    autoPlay();
+  }
+
+  autoPlay();
+  updateProgress();
+
+  // Keyboard
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') window.changeSlide(1);
+    if (e.key === 'ArrowLeft') window.changeSlide(-1);
+  });
+
+  // ===== OPTIMIZED HEART GENERATOR =====
+  // Fixed color pool, limited max hearts, cleanup
+  const MAX_HEARTS = 15;
+  const heartColors = ['#ff10f0', '#ff2975', '#b537f2', '#00d9ff', '#ffd700'];
+  
+  function createNeonHeart() {
+    if (heartsLayer.children.length >= MAX_HEARTS) return;
+    
+    const heart = document.createElement('div');
+    heart.className = 'neon-heart';
+    heart.style.left = Math.random() * 95 + 'vw';
+    const size = Math.random() * 12 + 12;
+    heart.style.width = size + 'px';
+    heart.style.height = size + 'px';
+    const duration = Math.random() * 4 + 7;
+    heart.style.animationDuration = duration + 's';
+    
+    const color = heartColors[Math.floor(Math.random() * heartColors.length)];
+    heart.style.background = color;
+    heart.style.boxShadow = `0 0 15px ${color}`;
+    
+    heartsLayer.appendChild(heart);
+    
+    setTimeout(() => {
+      if (heart.parentNode) heart.remove();
+    }, duration * 1000 + 500);
+  }
+
+  // Slower interval = smoother performance
+  setInterval(createNeonHeart, 700);
+
+  // Touch swipe
+  let touchStartX = 0;
+  document.addEventListener('touchstart', e => touchStartX = e.changedTouches[0].screenX, {passive: true});
+  document.addEventListener('touchend', e => {
+    const diff = touchStartX - e.changedTouches[0].screenX;
+    if (Math.abs(diff) > 50) {
+      window.changeSlide(diff > 0 ? 1 : -1);
+    }
+  }, {passive: true});
+
+  // Pause on hover
+  const stage = document.querySelector('.stage');
+  stage.addEventListener('mouseenter', () => clearInterval(autoTimer));
+  stage.addEventListener('mouseleave', autoPlay);
+
+  // Pause when tab hidden (saves CPU)
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      clearInterval(autoTimer);
+    } else {
+      autoPlay();
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
